@@ -1,0 +1,176 @@
+/* -------------------------------------- */
+/* 기본 설정 - 전체 페이지 배경 및 폰트 */
+/* -------------------------------------- */
+
+/* HTML & BODY 공통 */
+
+html, body {
+
+    margin: 0;
+    padding: 0;
+    background-color: #1a202c !important;
+}
+
+
+
+/* BODY 상세 설정 */
+
+body {
+    font-family: 'Inter', sans-serif;
+    color: #f8f9fa; /* 기본 텍스트 색 */
+}
+
+/* -------------------------------------- */
+/* 사이드바 메뉴 스타일 */
+/* -------------------------------------- */
+
+.sidebar-menu {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 256px;
+    height: 100vh;
+    /* ⭐ 수정: 투명도 30%가 적용된 배경색 (rgba(30, 41, 59, 0.3)) 적용 ⭐ */
+    background-color: #1e293b !important;
+    
+    /* 햄버거 메뉴 영역을 파란색으로 강조하는 스타일 */
+    border-right: 2px solid #475569; 
+    
+    /* 투명도 때문에 뒷 배경이 비치므로, Blur 필터 추가 (시각적 효과 개선) */
+    backdrop-filter: blur(5px);
+    transform: translateX(-256px) !important;
+    transition: transform 0.3s ease-in-out ;
+}
+
+/* 사이드바가 열렸을 때의 상태를 JS가 제어합니다. */
+.sidebar-menu.open {
+    transform: translateX(0) !important;
+}
+/* -------------------------------------- */
+/* 전체 레이아웃 컨테이너 */
+/* -------------------------------------- */
+
+.container-content {
+    max-width: 1400px;
+    margin: 0 auto;
+    background-color: transparent;  /* body 배경 그대로 */
+    transition: margin-left 0.3s ease-in-out;
+}
+
+/* -------------------------------------- */
+/* 리스크 게이지 바 */
+/* -------------------------------------- */
+
+
+.risk-gauge {
+    width: 100%;
+    height: 14px;
+    background-color: #334155;
+    border: 1px solid #475569;
+    overflow: hidden;
+    border-radius: 0;
+}
+
+.risk-bar {
+    height: 100%;
+    width: 0%;
+    transition: width 0.4s ease-in-out;
+}
+.bankroll-input-container {
+    display: flex;
+    align-items: center;
+    gap: 8px; /* input과 버튼 사이 간격 */
+}
+
+.bankroll-input-container input {
+    width: 120px;   /* 입력 칸 폭 줄이기 */
+    min-width: 100px;
+}
+
+.bankroll-input-container button {
+    flex-shrink: 0;  /* 버튼이 절대 줄어들지 않도록 고정 */
+    padding: 8px 16px;
+}
+
+/* -------------------------------------- */
+/* 스크롤바 디자인 */
+/* -------------------------------------- */
+
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+
+
+::-webkit-scrollbar-thumb {
+    background: #475569;
+}
+
+
+
+::-webkit-scrollbar-track {
+    background: #1e293b;
+}
+
+
+/* -------------------------------------- */
+/* 테이블 스타일 */
+/* -------------------------------------- */
+
+table {
+    border-collapse: collapse;
+}
+
+
+th, td {
+    border: none;
+}
+
+/* -------------------------------------- */
+/* 공통 배경색 강제 적용 */
+/* -------------------------------------- */
+/* section, div, main, .container, .wrap, .wrapper {
+    background-color: #1a202c !important;
+} */
+
+
+/* -------------------------------------- */
+/* 모바일 반응형 */
+/* -------------------------------------- */
+
+@media (max-width: 768px) {
+    .container-content {
+        padding: 0 12px;
+    }
+    .sidebar-menu {
+        width: 100%; 
+    }
+}
+/* -------------------------------------- */
+/* 헤더 및 본문 콘텐츠 이동 제어 */
+/* -------------------------------------- */
+
+/* 모든 이동 요소에 transition 적용 */
+header,
+.container-content {
+    transition: margin-left 0.3s ease-in-out, width 0.3s ease-in-out;
+}
+
+/* 769px 이상 (PC/데스크톱 환경)에서만 콘텐츠 밀기 적용 */
+@media (min-width: 769px) {
+    
+    /* ⭐ 1. 본문 콘텐츠 (.container-content) 밀기 ⭐ */
+    .content-shifted {
+        margin-left: 256px; 
+        width: calc(100% - 256px); /* 밀린 만큼 너비 조정 */
+        margin-right: auto; /* 밀고 난 후에도 중앙 정렬을 유지 (필요 시) */
+    }
+
+    /* ⭐ 2. 헤더 (.content-shifted-header) 밀기 ⭐ */
+    /* 헤더도 본문과 동일하게 밀어야 레이아웃이 깨지지 않습니다. */
+    .content-shifted-header {
+        margin-left: 256px;
+        width: calc(100% - 256px);
+    }
+}
